@@ -1,0 +1,51 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: saga-orchestrator
+  datasource:
+    url: jdbc:h2:mem:sagadb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  h2:
+    console:
+      enabled: true
+  cloud:
+    function:
+      definition: handleTransactionCompleted
+    stream:
+      bindings:
+        handleTransactionCompleted-in-0:
+          destination: transaction-completed-topic
+          group: saga-orchestrator-group
+        debit-account-out:
+          destination: debit-account-topic
+        credit-account-out:
+          destination: credit-account-topic
+      rabbit:
+        binder:
+          type: rabbit
+        bindings:
+          handleTransactionCompleted-in-0:
+            consumer:
+              auto-bind-dlq: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

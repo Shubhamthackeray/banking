@@ -1,0 +1,4 @@
+C:\banking\project\common-lib\src\main\java\com\bankapp\common\events\CreditAccountEvent.java
+C:\banking\project\common-lib\src\main\java\com\bankapp\common\events\DebitAccountEvent.java
+C:\banking\project\common-lib\src\main\java\com\bankapp\common\events\TransactionCompletedEvent.java
+C:\banking\project\common-lib\src\main\java\com\bankapp\common\events\TransferRequestEvent.java
